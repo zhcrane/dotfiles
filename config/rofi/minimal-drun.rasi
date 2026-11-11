@@ -1,0 +1,67 @@
+configuration {
+    modi: "drun";
+    show-icons: false;
+    drun-display-format: "{name}";
+    disable-history: true;
+    sidebar-mode: false;
+}
+
+* {
+    /* Колірна палітра (можна змінити під свій смак) */
+    bg-window:   #1a1b26; /* Глибокий темний */
+    bg-element:  #24283b; /* Трохи світліший для виділення */
+    fg-normal:   #c0caf5; /* Головний текст */
+    fg-selected: #7aa2f7; /* Колір тексту при виборі (акцент) */
+    fg-dim:      #565f89; /* Текст підказки (placeholder) */
+
+    background-color: transparent;
+    text-color: @fg-normal;
+    font: "JetBrains Mono 11";
+}
+
+window {
+    location: center;
+    anchor: center;
+    width: 400px;
+    border: 0px;
+    border-radius: 8px;
+    background-color: @bg-window;
+    padding: 20px;
+}
+
+mainbox {
+    children: [ inputbar, listview ];
+    spacing: 12px;
+}
+
+inputbar {
+    background-color: @bg-element;
+    border-radius: 6px;
+    padding: 10px 14px;
+    /* Ховаємо Prompt (напис "drun:"), залишаємо тільки поле вводу */
+    children: [ entry ]; 
+}
+
+entry {
+    placeholder: "Search applications...";
+    placeholder-color: @fg-dim;
+    text-color: @fg-normal;
+}
+
+listview {
+    lines: 6; /* Кількість рядків, що відображаються */
+    columns: 1;
+    fixed-height: true;
+    cycle: true;
+    scrollbar: false;
+}
+
+element {
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+element selected {
+    background-color: @bg-element;
+    text-color: @fg-selected;
+}

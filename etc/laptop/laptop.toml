@@ -1,0 +1,19 @@
+[power]
+charge_start_threshold = 75
+charge_end_threshold = 80
+suspend_timeout_min = 3
+hibernate_timeout_min = 15
+
+[network]
+mac_randomization = "random"
+dns_over_tls = "strict"
+dns_servers = ["8.8.8.8#dns.google", "1.1.1.1#cloudflare-dns.com"]
+
+[security]
+ufw_enable = true
+earlyoom_enable = true
+luks_discard = true
+
+[health]
+check_interval_days = 5
+reports_dir = "/var/log/laptop-health"

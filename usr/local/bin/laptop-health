@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+import os, subprocess, datetime
+
+CONFIG_FILE = "/etc/laptop/laptop.toml"
+LOG_DIR = "/var/log/laptop-health"
+
+if os.path.exists(CONFIG_FILE):
+    try:
+        with open(CONFIG_FILE, "r") as cf:
+            for line in cf:
+                if line.strip().startswith("reports_dir"):
+                    LOG_DIR = line.split("=")[1].strip().strip('"').strip("'")
+    except Exception:
+        pass
+
+os.makedirs(LOG_DIR, exist_ok=True)
+timestamp = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M")
+log_file = os.path.join(LOG_DIR, f"health-{timestamp}.log")
+
+def run_cmd(cmd):
+    try:
+        res = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+        return res.stdout + res.stderr
+    except Exception as e:
+        return str(e)
+
+    with open(log_file, "w") as f:
+        f.write(f"=== LAPTOP HEALTH & SECURITY REPORT: {timestamp} ===\n\n")
+
+        f.write("--- 1. BTRFS SCRUB STATUS ---\n")
+        f.write(run_cmd("btrfs scrub status /") + "\n")
+
+        f.write("--- 2. NVME SMART STATUS ---\n")
+        f.write(run_cmd("nvme smart-log /dev/nvme0n1") + "\n")
+
+        f.write("--- 3. FWUPD FIRMWARE UPDATES (NON-INTERACTIVE) ---\n")
+        f.write(run_cmd("fwupdmgr refresh --non-interactive && fwupdmgr get-updates --non-interactive") + "\n")
+
+        f.write("--- 4. LYNIS SYSTEM AUDIT ---\n")
+        f.write(run_cmd("lynis audit system --quick") + "\n")
+
+        f.write("--- 5. UNUSED / ORPHAN PACKAGES AUDIT ---\n")
+        orphan_res = subprocess.run("pacman -Qtdq", shell=True, capture_output=True, text=True)
+        f.write(orphan_res.stdout if orphan_res.returncode == 0 and orphan_res.stdout.strip() else "No orphan packages found\n")
+
+    # Оновлення символічного посилання
+    latest_link = os.path.join(LOG_DIR, "latest.log")
+    if os.path.exists(latest_link):
+        os.remove(latest_link)
+    os.symlink(log_file, latest_link)
