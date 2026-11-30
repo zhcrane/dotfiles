@@ -38,7 +38,6 @@
 │   └── 05-verification-and-recovery.md
 ├── etc
 │   ├── kernel
-│   │   ├── cmdline
 │   │   └── cmdline.example
 │   ├── laptop
 │   │   └── laptop.toml
