@@ -9,6 +9,7 @@ from libqtile.utils import guess_terminal
 
 mod = "mod4"                    # Головна клавіша-модифікатор (Super / Windows)
 terminal = guess_terminal()     # Автоматичне визначення термінала за замовчуванням у системі
+wallpaper = os.path.expanduser("~/wallpaper.jpg")  # Шпалери робочого столу (шлях через домашній каталог користувача)
 
 keys = [
     # Перемикання фокуса між вікнами стрілками h, j, k, l
@@ -91,7 +92,7 @@ screens = [
             ],
             32, # Висота панелі у пікселях
         ),
-        wallpaper="/home/maks/wallpaper.jpg", # Шпалери робочого столу (логотип Qtile)
+        wallpaper=wallpaper, # Шпалери робочого столу
         wallpaper_mode='fill',                # Режим фону: пропорційне заповнення всього екрана зображенням
     ),
 ]

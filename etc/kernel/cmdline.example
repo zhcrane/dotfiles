@@ -1,0 +1,1 @@
+rd.luks.name=<LUKS_UUID>=cryptroot root=/dev/mapper/cryptroot rootflags=subvol=@ resume=/dev/mapper/cryptroot resume_offset=<RESUME_OFFSET> amd_pstate=guided initcall_blacklist=acpi_cpufreq_init rw quiet loglevel=3

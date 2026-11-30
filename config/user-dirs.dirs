@@ -1,0 +1,2 @@
+# Шлях потрібен для роботи вбудованих бекапів Firefox (інакше сиплеться помилка NS_ERROR_FAILURE). Інші папки перенаправлені в $HOME для чистоти.
+XDG_DOCUMENTS_DIR="$HOME/firefox-backup"
